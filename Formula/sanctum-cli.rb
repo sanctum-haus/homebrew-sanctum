@@ -11,6 +11,12 @@ class SanctumCli < Formula
   license :cannot_represent
   head "https://github.com/sanctum-haus/sanctum-cli.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/sanctum-haus/homebrew-sanctum/releases/download/bottles-v1.0.28"
+    sha256 cellar: :any, arm64_tahoe:   "21700861fca8ca5558e5bd2167082b0f03ec68503f1bd11b89b31c09996202c1"
+    sha256 cellar: :any, arm64_sequoia: "9a9c28747487e2010ba8cce1ff7d36f819ae7dff7ddf61981dfb30bcc46e4a11"
+  end
+
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
   # jiter, pydantic-core, and cryptography build native Rust extensions via
