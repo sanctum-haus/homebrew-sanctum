@@ -3,19 +3,13 @@ class SanctumCli < Formula
 
   desc "Private AI council on your own Mac, with an encrypted backup"
   homepage "https://github.com/sanctum-haus/sanctum-cli"
-  url "https://github.com/sanctum-haus/sanctum-cli/releases/download/v1.0.27/sanctum_cli-1.0.27.tar.gz"
-  sha256 "81359ff9ed6f942d61ae454fdf229559b8a45dc727377957dfb46c9267585d90"
+  url "https://github.com/sanctum-haus/sanctum-cli/releases/download/v1.0.28/sanctum_cli-1.0.28.tar.gz"
+  sha256 "be3456b1def39e65f6eca5feb2be3bd213f2d490aea5f352c3528126530b1182"
   # FSL-1.1-Apache-2.0 (Functional Source License, Apache 2.0 future grant;
   # SPDX ID: FSL-1.1-ALv2). Homebrew's SPDX check rejects "FSL-1.1-Apache-2.0"
   # verbatim, so keep :cannot_represent here.
   license :cannot_represent
   head "https://github.com/sanctum-haus/sanctum-cli.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/sanctum-haus/homebrew-sanctum/releases/download/bottles-v1.0.27"
-    sha256 cellar: :any, arm64_tahoe:   "0054437ce70910bb6a472e734e322fda727fe614a254fc5f662b3e3fe532bbe8"
-    sha256 cellar: :any, arm64_sequoia: "04032883d79a7223c6a3b0209615d4481e40b17b8b090cd8b4d353da521f8c60"
-  end
 
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
@@ -51,8 +45,8 @@ class SanctumCli < Formula
   end
 
   resource "flit-core" do
-    url "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz"
-    sha256 "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
+    url "https://files.pythonhosted.org/packages/69/59/b6fc2188dfc7ea4f936cd12b49d707f66a1cb7a1d2c16172963534db741b/flit_core-3.12.0.tar.gz"
+    sha256 "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2"
   end
 
   resource "hatch-fancy-pypi-readme" do
@@ -150,7 +144,7 @@ class SanctumCli < Formula
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
 
-  # Pinned macOS runtime dependencies matching the uv.lock of sanctum-cli v1.0.27
+  # Pinned macOS runtime dependencies matching the uv.lock of sanctum-cli v1.0.28
   resource "aiohappyeyeballs" do
     url "https://files.pythonhosted.org/packages/ce/f4/eec0465c2f67b2664688d0240b3212d5196fd89e741df67ddb81f8d35658/aiohappyeyeballs-2.7.1.tar.gz"
     sha256 "065665c041c42a5938ed220bdcd7230f22527fbec085e1853d2402c8a3615d9d"
@@ -356,6 +350,11 @@ class SanctumCli < Formula
     sha256 "f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc"
   end
 
+  resource "socksio" do
+    url "https://files.pythonhosted.org/packages/f8/5c/48a7d9495be3d1c651198fd99dbb6ce190e2274d0f28b9051307bdec6b85/socksio-1.0.0.tar.gz"
+    sha256 "f88beb3da5b5c38b9890469de67d0cb0f9d494b78b106ca1845f96c10b91c4ac"
+  end
+
   resource "tenacity" do
     url "https://files.pythonhosted.org/packages/47/c6/ee486fd809e357697ee8a44d3d69222b344920433d3b6666ccd9b374630c/tenacity-9.1.4.tar.gz"
     sha256 "adb31d4c263f2bd041081ab33b498309a57c77f9acf2db65aadf0898179cf93a"
@@ -449,6 +448,7 @@ class SanctumCli < Formula
       certifi
       h11
       httpcore
+      socksio
       httpx
       jiter
       annotated-types
